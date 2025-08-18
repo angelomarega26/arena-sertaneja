@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arena Sertaneja - Pederneiras</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-radio"></i>
+                    <h1>Arena Sertaneja</h1>
+                    <span class="location">Pederneiras - SP</span>
+                </div>
+                <div class="header-info">
+                    <div class="current-time" id="currentTime"></div>
+                    <div class="weather-info" id="weatherInfo">
+                        <i class="fas fa-sun"></i>
+                        <span>Carregando...</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Player Section -->
+            <section class="player-section">
+                <div class="player-container">
+                    <div class="now-playing">
+                        <div class="album-art">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <div class="track-info">
+                            <h2 id="currentProgram">Carregando programa...</h2>
+                            <p id="programDescription">Aguarde...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="player-controls">
+                        <button class="play-btn" id="playBtn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <div class="volume-control">
+                            <i class="fas fa-volume-up"></i>
+                            <input type="range" id="volumeSlider" min="0" max="100" value="70">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Programming Schedule -->
+            <section class="schedule-section">
+                <h3><i class="fas fa-calendar-alt"></i> Programação</h3>
+                <div class="schedule-grid">
+                    <div class="schedule-item">
+                        <div class="time-slot">06:00 - 12:00</div>
+                        <div class="program-info">
+                            <h4>Manhã Sertaneja</h4>
+                            <p>Modas de viola e sertanejo raiz</p>
+                        </div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">12:00 - 18:00</div>
+                        <div class="program-info">
+                            <h4>Sertanejo Atual</h4>
+                            <p>Os maiores sucessos do momento</p>
+                        </div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">18:00 - 21:00</div>
+                        <div class="program-info">
+                            <h4>Final de Tarde</h4>
+                            <p>Modas de viola e clássicos</p>
+                        </div>
+                    </div>
+                    <div class="schedule-item active">
+                        <div class="time-slot">21:00 - 06:00</div>
+                        <div class="program-info">
+                            <h4>Flashback Internacional</h4>
+                            <p>Sucessos dos anos 80 e 90</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- News Section -->
+            <section class="news-section">
+                <h3><i class="fas fa-newspaper"></i> Notícias</h3>
+                <div class="news-tabs">
+                    <button class="tab-btn active" data-tab="nacional">Nacional</button>
+                    <button class="tab-btn" data-tab="local">Pederneiras</button>
+                    <button class="tab-btn" data-tab="weather">Tempo</button>
+                </div>
+                <div class="news-content">
+                    <div class="news-tab-content active" id="nacional">
+                        <div class="news-loading">Carregando notícias...</div>
+                    </div>
+                    <div class="news-tab-content" id="local">
+                        <div class="news-loading">Carregando notícias...</div>
+                    </div>
+                    <div class="news-tab-content" id="weather">
+                        <div class="news-loading">Carregando previsão...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics -->
+            <section class="stats-section">
+                <h3><i class="fas fa-chart-bar"></i> Estatísticas</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="totalMusic">0</div>
+                            <div class="stat-label">Músicas</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="totalNews">0</div>
+                            <div class="stat-label">Notícias</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label">No Ar</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-signal"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="systemStatus">Online</div>
+                            <div class="stat-label">Status</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2025 Arena Sertaneja - Pederneiras, SP</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="radioStream" preload="none">
+        Seu navegador não suporta o elemento de áudio.
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

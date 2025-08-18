@@ -1,0 +1,35 @@
+{
+  "name": "Arena Sertaneja",
+  "description": "Rádio online sertaneja de Pederneiras - SP",
+  "keywords": ["radio", "sertanejo", "flask", "python"],
+  "website": "https://arena-sertaneja.herokuapp.com",
+  "repository": "https://github.com/usuario/arena-sertaneja",
+  "logo": "https://via.placeholder.com/128x128.png?text=AS",
+  "success_url": "/",
+  "scripts": {
+    "postdeploy": "python -c \"from src.models.user import db; db.create_all()\""
+  },
+  "env": {
+    "FLASK_ENV": {
+      "description": "Flask environment",
+      "value": "production"
+    },
+    "SECRET_KEY": {
+      "description": "Secret key for Flask sessions",
+      "generator": "secret"
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "free"
+    }
+  },
+  "addons": [],
+  "buildpacks": [
+    {
+      "url": "heroku/python"
+    }
+  ]
+}
+
